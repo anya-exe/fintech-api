@@ -1,0 +1,151 @@
+# ============================================
+# SECRETS & CREDENTIALS
+# ============================================
+*.env
+.env
+.env.*
+application-local.yml
+application-prod-secrets.yml
+**/secrets/
+**/*-secret.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# ============================================
+# GRADLE BUILD
+# ============================================
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+gradle-app.setting
+
+# ============================================
+# COMPILED OUTPUT
+# ============================================
+*.class
+*.jar
+*.war
+*.ear
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+# ============================================
+# IDE - IntelliJ IDEA
+# ============================================
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# ============================================
+# IDE - Eclipse
+# ============================================
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+# ============================================
+# IDE - VSCode
+# ============================================
+.vscode/
+*.code-workspace
+
+# ============================================
+# IDE - NetBeans
+# ============================================
+nbproject/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# ============================================
+# OPERATING SYSTEM
+# ============================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+
+# ============================================
+# LOGS & TEMPORARY FILES
+# ============================================
+logs/
+log/
+*.log
+*.log.*
+spring.log
+application.log
+temp/
+tmp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~.nib
+
+# ============================================
+# DATABASE (local development)
+# ============================================
+*.db
+*.sqlite
+*.sqlite3
+h2-data/
+data/
+
+# ============================================
+# DOCKER
+# ============================================
+docker-compose.override.yml
+
+# ============================================
+# TESTING & COVERAGE
+# ============================================
+coverage/
+*.coverage
+htmlcov/
+.tox/
+.coverage.*
+nosetests.xml
+test-results/
+
+# ============================================
+# DOCUMENTATION (generated)
+# ============================================
+javadoc/
+docs/api/
+
+# ============================================
+# ARCHIVES
+# ============================================
+*.7z
+*.dmg
+*.gz
+*.iso
+*.rar
+*.tar
+*.zip

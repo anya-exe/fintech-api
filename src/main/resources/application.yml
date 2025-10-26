@@ -1,0 +1,93 @@
+# ===========================================
+# SPRING BOOT FINTECH API - APPLICATION CONFIG
+# ===========================================
+
+# ===========================================
+# SHARED CONFIG (applies to all environments)
+# ===========================================
+spring:
+  application:
+    name: fintech-api
+
+  # JPA/Hibernate Configuration
+  jpa:
+    # Show SQL in logs (disable in production)
+    show-sql: false
+    # Hibernate DDL mode - NEVER use 'create' or 'update' in production
+    hibernate:
+      ddl-auto: validate
+    # Properties for Hibernate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        # Enable batch processing for better performance
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+    # Open session in view - set to false for APIs (best practice)
+    open-in-view: false
+
+  # Jackson JSON configuration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+    default-property-inclusion: non_null
+
+# Server configuration
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: never  # Security: never expose stacktraces
+    include-exception: false
+
+# Actuator endpoints for monitoring (critical for production)
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: when-authorized
+      show-components: when-authorized
+
+      endpoint:
+        health:
+          # Show detailed health info only when authorized
+          # Options: never, when-authorized, always
+          # Production: use 'when-authorized' to prevent info leakage
+          show-details: when-authorized
+
+          # Include custom health indicators
+          show-components: when-authorized
+
+      health:
+        # Configure which health checks to run
+        defaults:
+          enabled: true
+
+        # Database health check
+        db:
+          enabled: true
+
+        # Disk space check (fails if < 10MB free)
+        diskspace:
+          enabled: true
+          threshold: 10MB
+
+
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.lavanya.fintech: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+
