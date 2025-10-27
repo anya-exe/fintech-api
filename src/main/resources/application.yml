@@ -9,30 +9,11 @@ spring:
   application:
     name: fintech-api
 
-  # ===========================================
-  # DATABASE CONFIGURATION
-  # ===========================================
-  datasource:
-    # For local development (IntelliJ): use localhost
-    # For Docker: change to postgres:5432
-    url: jdbc:postgresql://localhost:5432/fintech_dev
-    username: dev_user
-    password: dev_password
-    driver-class-name: org.postgresql.Driver
-
-    # HikariCP connection pool settings
-    hikari:
-      maximum-pool-size: 10
-      minimum-idle: 5
-      connection-timeout: 20000
-      idle-timeout: 600000
-      max-lifetime: 1800000
-
   # JPA/Hibernate Configuration
   jpa:
     # Show SQL in logs (disable in production)
     show-sql: false
-    # Hibernate DDL mode
+    # Hibernate DDL mode - NEVER use 'create' or 'update' in production
     hibernate:
       ddl-auto: validate
     # Properties for Hibernate
@@ -45,7 +26,7 @@ spring:
           batch_size: 20
         order_inserts: true
         order_updates: true
-    # Open session in view
+    # Open session in view - set to false for APIs (best practice)
     open-in-view: false
 
   # Jackson JSON configuration
@@ -61,34 +42,46 @@ server:
   error:
     include-message: always
     include-binding-errors: always
-    include-stacktrace: never
+    include-stacktrace: never  # Security: never expose stacktraces
     include-exception: false
 
-# Actuator endpoints for monitoring
+# Actuator endpoints for monitoring (critical for production)
 management:
   endpoints:
     web:
       base-path: /actuator
       exposure:
-        include: health,info
+        include: health
   endpoint:
     health:
       show-details: when-authorized
       show-components: when-authorized
 
-  health:
-    # Configure which health checks to run
-    defaults:
-      enabled: true
+      endpoint:
+        health:
+          # Show detailed health info only when authorized
+          # Options: never, when-authorized, always
+          # Production: use 'when-authorized' to prevent info leakage
+          show-details: when-authorized
 
-    # Database health check
-    db:
-      enabled: true
+          # Include custom health indicators
+          show-components: when-authorized
 
-    # Disk space check
-    diskspace:
-      enabled: true
-      threshold: 10MB
+      health:
+        # Configure which health checks to run
+        defaults:
+          enabled: true
+
+        # Database health check
+        db:
+          enabled: true
+
+        # Disk space check (fails if < 10MB free)
+        diskspace:
+          enabled: true
+          threshold: 10MB
+
+
 
 # Logging configuration
 logging:
@@ -97,3 +90,4 @@ logging:
     com.lavanya.fintech: DEBUG
     org.springframework.web: INFO
     org.hibernate.SQL: DEBUG
+
