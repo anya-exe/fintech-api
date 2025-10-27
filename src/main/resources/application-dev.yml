@@ -19,7 +19,7 @@ spring:
   jpa:
     show-sql: true
     hibernate:
-      ddl-auto: update  # OK for dev - auto-creates tables
+      ddl-auto: update
 
 logging:
   level:
