@@ -18,11 +18,14 @@ java {
 repositories {
     mavenCentral()
 }
-
+springBoot {
+    mainClass = 'com.fintech.api.FintechApiApplication'
+}
 dependencies {
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
 
     // Spring Boot Starters
     implementation 'org.springframework.boot:spring-boot-starter-web'
@@ -47,4 +50,17 @@ dependencies {
 
 test {
     useJUnitPlatform()
+}
+tasks.register('info') {
+    doLast {
+        println ''
+        println '========================================='
+        println 'Fintech API Build Info'
+        println '========================================='
+        println "Project: ${project.name}"
+        println "Version: ${project.version}"
+        println "Java: ${sourceCompatibility}"
+        println '========================================='
+        println ''
+    }
 }

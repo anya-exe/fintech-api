@@ -149,3 +149,10 @@ docs/api/
 *.rar
 *.tar
 *.zip
+
+# ============================================
+# DOCKER
+# ============================================
+Dockerfile
+.dockerignore
+docker-compose.yml
